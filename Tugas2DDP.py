@@ -1,17 +1,9 @@
 import streamlit as st
 import pandas as pd
 
+st.set_page_config(page_title="Penjualan Kantin Bu Victoria", page_icon=":rabbit:", layout="wide")
 st.title("Penjualan Kantin Bu Victoria")
 st.subheader("Data-data penjualan")
-
-st.markdown("""
-<style>
-.stApp {
-    background-image:linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)),
-            url("https://images.pexels.com/photos/9986228/pexels-photo-9986228.jpeg");
-    background-size: cover;}
-    </style>
-""", unsafe_allow_html=True)
 
 Menu = st.sidebar.selectbox("Menu", ["Makanan", "Minuman", "Total"])
 
@@ -88,7 +80,7 @@ if Menu == "Total":
     col1, col2 = st.columns(2)
 
     with col1:
-        st.subheader("Total Penjualan Makanan")
+        st.subheader("Makanan")
         Makanan = ["Cireng", "Basreng", "Otak-Otak", "Pempek"]
         Harga = [5000, 3000, 2000, 2500]
         Total_Pendapatan = (
@@ -106,10 +98,10 @@ if Menu == "Total":
                          x="Makanan",
                          y="Jumlah",
                          use_container_width=True)
-            st.metric(label="Total Penjualan Makanan", value=rd["Keuntungan"].sum())
+            TM = st.metric(label="Total Penjualan Makanan", value=rd["Keuntungan"].sum())
 
     with col2:
-        st.subheader("Total Penjualan Minuman")
+        st.subheader("Minuman")
         File = st.file_uploader("Unggah CSV", type="csv", key="total penjualan minuman")
         if File is not None:
             rd = pd.read_csv(File)
@@ -118,6 +110,4 @@ if Menu == "Total":
                          x="Minuman",
                          y="Jumlah",
                          use_container_width=True)
-            st.metric(label="Total Penjualan Minuman", value=rd["Keuntungan"].sum())
-
-
+            TM2 = st.metric(label="Total Penjualan Minuman", value=rd["Keuntungan"].sum())
